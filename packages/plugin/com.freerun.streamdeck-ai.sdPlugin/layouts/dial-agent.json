@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "dial-agent",
+  "items": [
+    {
+      "key": "role",
+      "type": "text",
+      "rect": [8, 4, 90, 14],
+      "font": { "size": 11, "weight": 600 },
+      "alignment": "left"
+    },
+    {
+      "key": "meta",
+      "type": "text",
+      "rect": [100, 4, 92, 14],
+      "font": { "size": 11, "weight": 500 },
+      "alignment": "right"
+    },
+    {
+      "key": "value",
+      "type": "text",
+      "rect": [8, 24, 184, 36],
+      "font": { "size": 20, "weight": 600 },
+      "alignment": "left"
+    },
+    {
+      "key": "hint",
+      "type": "text",
+      "rect": [8, 62, 184, 14],
+      "font": { "size": 12, "weight": 500 },
+      "alignment": "left"
+    },
+    {
+      "key": "bar",
+      "type": "gbar",
+      "rect": [8, 82, 184, 12],
+      "value": 0,
+      "subtype": 4
+    }
+  ]
+}

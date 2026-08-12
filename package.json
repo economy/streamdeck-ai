@@ -1,0 +1,22 @@
+{
+  "name": "streamdeck-ai",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Stream Deck + control surface for Cursor IDE and SDK agents",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @streamdeck-ai/shared && npm run build -w @streamdeck-ai/bridge && npm run build -w @streamdeck-ai/plugin && npm run build -w streamdeck-ai-focus",
+    "install:cursor-ext": "npm run build -w streamdeck-ai-focus && npm run install-ext -w streamdeck-ai-focus",
+    "test": "npm run build -w @streamdeck-ai/shared && npm run test -w @streamdeck-ai/shared && npm run test -w @streamdeck-ai/bridge",
+    "dev:bridge": "npm run dev -w @streamdeck-ai/bridge",
+    "dev:plugin": "npm run watch -w @streamdeck-ai/plugin",
+    "start:bridge": "npm run start -w @streamdeck-ai/bridge",
+    "auth-usage": "npm run auth-usage -w @streamdeck-ai/bridge"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "npm@10"
+}

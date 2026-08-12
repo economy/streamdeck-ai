@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>Label</key>
+    <string>com.freerun.streamdeck-ai.bridge</string>
+    <key>ProgramArguments</key>
+    <array>
+      <string>/opt/homebrew/opt/node@22/bin/node</string>
+      <string>/Users/ecology/Documents/freerun/streamdeck-ai/packages/bridge/dist/main.js</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>/Users/ecology/Documents/freerun/streamdeck-ai</string>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ProcessType</key>
+    <string>Interactive</string>
+    <key>StandardOutPath</key>
+    <string>/tmp/streamdeck-ai-bridge.log</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/streamdeck-ai-bridge.err</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>PATH</key>
+      <string>/opt/homebrew/opt/node@22/bin:/usr/local/bin:/usr/bin:/bin</string>
+      <key>NODE_PATH</key>
+      <string>/Users/ecology/Documents/freerun/streamdeck-ai/node_modules:/Users/ecology/Documents/freerun/streamdeck-ai/packages/bridge/node_modules</string>
+    </dict>
+  </dict>
+</plist>

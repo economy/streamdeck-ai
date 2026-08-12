@@ -1,0 +1,52 @@
+version: "3"
+
+vars:
+  NODE_BIN: /opt/homebrew/opt/node@22/bin
+
+tasks:
+  up:
+    desc: Install deps and start the local bridge
+    cmds:
+      - task: install
+      - task: bridge
+
+  install:
+    desc: Install workspace dependencies
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm install
+
+  build:
+    desc: Build all packages
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm run build
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm test
+
+  bridge:
+    desc: Run the localhost bridge daemon
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm run start:bridge
+
+  auth-usage:
+    desc: Link Cursor usage cookie via local browser helper (no config hand-edit)
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm run auth-usage
+
+  bridge:dev:
+    desc: Run bridge with watch reload
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm run dev:bridge
+
+  plugin:watch:
+    desc: Build and hot-reload the Stream Deck plugin
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm run dev:plugin
+
+  typecheck:
+    desc: Typecheck packages
+    cmds:
+      - PATH="{{.NODE_BIN}}:$PATH" npm run build -w @streamdeck-ai/shared
+      - PATH="{{.NODE_BIN}}:$PATH" npm run typecheck -w @streamdeck-ai/bridge

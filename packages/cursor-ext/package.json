@@ -1,0 +1,36 @@
+{
+  "name": "streamdeck-ai-focus",
+  "displayName": "Stream Deck AI Focus Sync",
+  "description": "Keeps the Cursor Agents UI on the Stream Deck dial-selected chat",
+  "version": "0.1.1",
+  "publisher": "freerun",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "streamdeckAi.focusDialAgent",
+        "title": "Stream Deck AI: Focus Dial-Selected Agent"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --format=cjs",
+    "install-ext": "node ./scripts/install.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/vscode": "^1.85.0",
+    "@types/ws": "^8.18.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "ws": "^8.18.1"
+  }
+}

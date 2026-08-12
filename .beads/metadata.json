@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "streamdeck_ai",
+  "project_id": "e1148303-d767-4fd0-8dad-b40a835cd245"
+}

@@ -1,0 +1,196 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "Cursor AI",
+  "Version": "0.1.46.0",
+  "Author": "freerun",
+  "UUID": "com.freerun.streamdeck-ai",
+  "Description": "Control Cursor IDE agents and SDK workflows from Stream Deck +",
+  "Icon": "imgs/plugin-icon",
+  "Category": "Cursor AI",
+  "CategoryIcon": "imgs/category-icon",
+  "SDKVersion": 2,
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "13.0"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.9"
+  },
+  "Nodejs": {
+    "Version": "20",
+    "Debug": "enabled"
+  },
+  "Actions": [
+    {
+      "Name": "Approve",
+      "UUID": "com.freerun.streamdeck-ai.approve",
+      "Icon": "imgs/action-approve",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-approve", "TitleAlignment": "bottom" }],
+      "Tooltip": "Approve / proceed in Cursor"
+    },
+    {
+      "Name": "Skip",
+      "UUID": "com.freerun.streamdeck-ai.skip",
+      "Icon": "imgs/action-skip",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-skip", "TitleAlignment": "bottom" }],
+      "Tooltip": "Skip the pending Cursor approval"
+    },
+    {
+      "Name": "Allowlist",
+      "UUID": "com.freerun.streamdeck-ai.allowlist",
+      "Icon": "imgs/action-allowlist",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-allowlist", "TitleAlignment": "bottom" }],
+      "Tooltip": "Allowlist and run"
+    },
+    {
+      "Name": "Interrupt",
+      "UUID": "com.freerun.streamdeck-ai.interrupt",
+      "Icon": "imgs/action-interrupt",
+      "Controllers": ["Keypad"],
+      "States": [
+        { "Image": "imgs/action-interrupt", "TitleAlignment": "bottom" }
+      ],
+      "Tooltip": "Abort current turn and send what's queued (Cmd+Enter)"
+    },
+    {
+      "Name": "New Agent",
+      "UUID": "com.freerun.streamdeck-ai.new-agent",
+      "Icon": "imgs/action-new-agent",
+      "Controllers": ["Keypad"],
+      "States": [
+        { "Image": "imgs/action-new-agent", "TitleAlignment": "bottom" }
+      ],
+      "Tooltip": "Open a new Agent chat (Cmd+Shift+I)"
+    },
+    {
+      "Name": "Start Multitasking",
+      "UUID": "com.freerun.streamdeck-ai.multitask",
+      "Icon": "imgs/action-multitask",
+      "Controllers": ["Keypad"],
+      "States": [
+        { "Image": "imgs/action-multitask", "TitleAlignment": "bottom" }
+      ],
+      "Tooltip": "Run queued tasks in parallel (clicks Start Multitasking)"
+    },
+    {
+      "Name": "Push to Talk",
+      "UUID": "com.freerun.streamdeck-ai.ptt",
+      "Icon": "imgs/action-ptt",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-ptt", "TitleAlignment": "bottom" }],
+      "Tooltip": "Hold for Cursor native voice (Ctrl+M)"
+    },
+    {
+      "Name": "Focus Dial",
+      "UUID": "com.freerun.streamdeck-ai.focus-agents",
+      "Icon": "imgs/action-focus",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-focus", "TitleAlignment": "bottom" }],
+      "Tooltip": "Optional key — same as pressing the Status/Workspace dial"
+    },
+    {
+      "Name": "Cancel Run",
+      "UUID": "com.freerun.streamdeck-ai.cancel",
+      "Icon": "imgs/action-cancel",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-cancel", "TitleAlignment": "bottom" }],
+      "Tooltip": "Abort current agent turn without sending (Ctrl+C)"
+    },
+    {
+      "Name": "Spawn from Clipboard",
+      "UUID": "com.freerun.streamdeck-ai.spawn",
+      "Icon": "imgs/action-spawn",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-spawn", "TitleAlignment": "bottom" }],
+      "Tooltip": "Spawn SDK agent from clipboard prompt"
+    },
+    {
+      "Name": "Link Usage",
+      "UUID": "com.freerun.streamdeck-ai.link-usage",
+      "Icon": "imgs/action-link-usage",
+      "Controllers": ["Keypad"],
+      "States": [
+        { "Image": "imgs/action-link-usage", "TitleAlignment": "bottom" }
+      ],
+      "Tooltip": "Pull usage auth from Cursor IDE login"
+    },
+    {
+      "Name": "Refresh Status",
+      "UUID": "com.freerun.streamdeck-ai.refresh",
+      "Icon": "imgs/action-refresh",
+      "Controllers": ["Keypad"],
+      "States": [{ "Image": "imgs/action-refresh", "TitleAlignment": "bottom" }],
+      "Tooltip": "Refresh usage and status"
+    },
+    {
+      "Name": "Agent Status",
+      "UUID": "com.freerun.streamdeck-ai.status",
+      "Icon": "imgs/action-status",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/dial-agent.json",
+        "TriggerDescription": {
+          "Rotate": "Cycle focused agent",
+          "Push": "Focus agent in Cursor",
+          "Touch": "Focus agent in Cursor"
+        }
+      },
+      "States": [{ "Image": "imgs/action-status" }],
+      "Tooltip": "IDE agent status (live transcripts)"
+    },
+    {
+      "Name": "Usage",
+      "UUID": "com.freerun.streamdeck-ai.usage",
+      "Icon": "imgs/action-usage",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/dial-usage.json",
+        "TriggerDescription": {
+          "Rotate": "Cycle auto / api / total",
+          "Push": "Link usage / toggle plan totals",
+          "Touch": "Link usage / toggle plan totals"
+        }
+      },
+      "States": [{ "Image": "imgs/action-usage" }],
+      "Tooltip": "Auto vs API usage — rotate for focused %"
+    },
+    {
+      "Name": "Workspace",
+      "UUID": "com.freerun.streamdeck-ai.workspace",
+      "Icon": "imgs/action-workspace",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/dial-space.json",
+        "TriggerDescription": {
+          "Rotate": "Filter agents by workspace",
+          "Push": "Focus agent in Cursor",
+          "Touch": "Focus agent in Cursor"
+        }
+      },
+      "States": [{ "Image": "imgs/action-workspace" }],
+      "Tooltip": "Filter status strip by Cursor project/workspace"
+    },
+    {
+      "Name": "Model",
+      "UUID": "com.freerun.streamdeck-ai.model",
+      "Icon": "imgs/action-model",
+      "Controllers": ["Encoder"],
+      "Encoder": {
+        "layout": "layouts/dial-model.json",
+        "TriggerDescription": {
+          "Rotate": "Cycle model allowlist",
+          "Push": "Open model picker",
+          "Touch": "Open model picker"
+        }
+      },
+      "States": [{ "Image": "imgs/action-model" }],
+      "Tooltip": "Show/cycle model — press opens Cursor picker"
+    }
+  ],
+  "CodePath": "bin/plugin.js"
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "dial-space",
+  "items": [
+    {
+      "key": "role",
+      "type": "text",
+      "rect": [8, 4, 90, 14],
+      "font": { "size": 11, "weight": 600 },
+      "alignment": "left"
+    },
+    {
+      "key": "meta",
+      "type": "text",
+      "rect": [100, 4, 92, 14],
+      "font": { "size": 11, "weight": 500 },
+      "alignment": "right"
+    },
+    {
+      "key": "value",
+      "type": "text",
+      "rect": [8, 28, 184, 40],
+      "font": { "size": 22, "weight": 600 },
+      "alignment": "left"
+    },
+    {
+      "key": "hint",
+      "type": "text",
+      "rect": [8, 72, 184, 18],
+      "font": { "size": 12, "weight": 500 },
+      "alignment": "left"
+    }
+  ]
+}
